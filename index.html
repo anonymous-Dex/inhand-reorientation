@@ -33,23 +33,23 @@
   <p class="cap"><b>Video layout:</b> Each video shows one algorithm on the four cubes side by side, for the first 7 s (210 control steps) of one episode, at real-time speed. In each cell, the left picture is the simulator rendering with the current target in the Goal box. The right picture is the same cube at the same orientation, drawn as a see-through cube: + is the cube center, the quartered circle is the CoM, and the purple line is the path of the CoM inside the cube over the last 3 s. After a success, the Goal box keeps the reached target for 0.5 s (green border) before it shows the next one.</p>
 
   <h2>PPO</h2>
-  <video controls muted loop playsinline preload="metadata" src="videos/PPO_All_Cubes.mp4"></video>
+  <video controls muted loop playsinline preload="metadata"><source src="videos/PPO_All_Cubes.mp4" type="video/mp4"><source src="PPO_All_Cubes.mp4" type="video/mp4"></video>
   <p class="cap">Proximal Policy Optimization: A single learner is trained from the observation alone, separately on each cube.</p>
 
   <h2>RMA</h2>
-  <video controls muted loop playsinline preload="metadata" src="videos/RMA_All_Cubes.mp4"></video>
+  <video controls muted loop playsinline preload="metadata"><source src="videos/RMA_All_Cubes.mp4" type="video/mp4"><source src="RMA_All_Cubes.mp4" type="video/mp4"></video>
   <p class="cap">Rapid Motor Adaptation: A base policy is trained with privileged information about the cube, and an adaptation module then estimates this information from the joint history. The video shows the adaptation module in use, without privileged information. In the clip of the centered cube, the cube is dropped at 0.7 s and the episode is reset.</p>
 
   <h2>SAPG</h2>
-  <video controls muted loop playsinline preload="metadata" src="videos/SAPG_All_Cubes.mp4"></video>
+  <video controls muted loop playsinline preload="metadata"><source src="videos/SAPG_All_Cubes.mp4" type="video/mp4"><source src="SAPG_All_Cubes.mp4" type="video/mp4"></video>
   <p class="cap">Split and Aggregate Policy Gradients: A leader policy and several follower policies collect data in parallel, and the leader also learns from the followers' data. The video shows the leader.</p>
 
   <h2>CPO</h2>
-  <video controls muted loop playsinline preload="metadata" src="videos/CPO_All_Cubes.mp4"></video>
+  <video controls muted loop playsinline preload="metadata"><source src="videos/CPO_All_Cubes.mp4" type="video/mp4"><source src="CPO_All_Cubes.mp4" type="video/mp4"></video>
   <p class="cap">CPO: This algorithm uses a leader and followers as in SAPG and adds a KL-divergence constraint on the followers and an adversarial reward. The video shows the leader.</p>
 
   <h2>DexHeft</h2>
-  <video controls muted loop playsinline preload="metadata" src="videos/DexHeft_All_Cubes.mp4"></video>
+  <video controls muted loop playsinline preload="metadata"><source src="videos/DexHeft_All_Cubes.mp4" type="video/mp4"><source src="DexHeft_All_Cubes.mp4" type="video/mp4"></video>
   <p class="cap">DexHeft: This algorithm is CPO with two additions: CoM-torque groups, which decide which follower acts, and multi-step value targets. The position of the CoM is used in training only; the policy shown acts on the observation alone.</p>
 
   <p class="small">All videos were recorded in simulation (Isaac Gym) and show example rollouts of trained policies. The number of goals reached in a single 7-s clip is not a result; the comparison over many episodes and three training seeds is reported in the paper.</p>
