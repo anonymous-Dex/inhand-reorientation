@@ -4,13 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<!-- EDIT 1 of 2: paper title -->
-<title>In-Hand Reorientation of Objects with Varying Mass Distribution</title>
+<title>HeftBench: A Benchmark for In-Hand Reorientation of Cubes with Different Centers of Mass</title>
 <style>
   body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:#171717; background:#fff; line-height:1.55; }
   main { max-width:960px; margin:0 auto; padding:40px 20px 60px; }
   h1 { font-size:clamp(1.5rem,3.4vw,2.2rem); line-height:1.25; text-align:center; margin:0 0 10px; text-wrap:balance; }
-  .who { text-align:center; color:#555; margin:0 0 26px; }
   .intro { font-size:1.05rem; margin:0 0 8px; }
   h2 { font-size:1.2rem; margin:34px 0 10px; border-left:6px solid #e0a000; padding-left:12px; }
   video { width:100%; height:auto; display:block; border:1px solid #d9dde5; border-radius:6px; }
@@ -20,11 +18,11 @@
 </head>
 <body>
 <main>
-  <!-- EDIT 2 of 2: paper title (same as above) -->
-  <h1>In-Hand Reorientation of Objects with Varying Mass Distribution</h1>
-  <p class="who">Anonymous authors &middot; Paper under double-blind review</p>
+  <h1>HeftBench: A Benchmark for In-Hand Reorientation of Cubes with Different Centers of Mass</h1>
 
-  <p class="intro">A simulated Allegro hand reorients a cube in the hand to a sequence of target orientations. We compare five reinforcement learning algorithms on four visually identical cubes that differ only in their mass distribution.</p>
+  <p class="intro">A simulated Allegro hand reorients a cube in the hand to a sequence of target orientations. We compare five reinforcement learning algorithms on four visually identical cubes that differ only in their center of mass.</p>
+
+  <p style="text-align:center;margin:26px 0"><a href="run/" style="display:inline-block;background:#c44e00;color:#fff;font-size:1.2rem;font-weight:700;text-decoration:none;padding:15px 28px;border-radius:8px;margin-bottom:8px">Run Each Policy Yourself: Click Here</a><br><span style="color:#333;font-size:.97rem"><b>The trained policy checkpoints are available at the link above.</b></span></p>
 
   <p class="cap"><b>Cube types:</b> Each cube has a 65-mm side. In the <b>centered</b> cube, the center of mass (CoM) is at the center of the cube. In the other three cubes, half of the mass is a point mass inside the cube, so the CoM lies up to 10 mm per axis away from the cube center. In the <b>fixed-offset</b> cube, the point mass stays in one place. In the two <b>moving-offset</b> cubes, the point mass moves inside the cube under gravity as the hand turns the cube, with damping constant &gamma; = 200 s<sup>&minus;1</sup> in the high-damping cube and &gamma; = 2 s<sup>&minus;1</sup> in the low-damping cube.</p>
 
