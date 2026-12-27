@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>HeftBench: A Benchmark for In-Hand Reorientation of Cubes with Different Centers of Mass</title>
+<title>HeftBench: Supplementary Videos and Trained Policies</title>
 <style>
   body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:#171717; background:#fff; line-height:1.55; }
   main { max-width:960px; margin:0 auto; padding:40px 20px 60px; }
   h1 { font-size:clamp(1.5rem,3.4vw,2.2rem); line-height:1.25; text-align:center; margin:0 0 10px; text-wrap:balance; }
   .intro { font-size:1.05rem; margin:0 0 8px; }
-  h2 { font-size:1.2rem; margin:34px 0 10px; border-left:6px solid #e0a000; padding-left:12px; }
+  h2 { font-size:1.2rem; margin:34px 0 10px; }
   video { width:100%; height:auto; display:block; border:1px solid #d9dde5; border-radius:6px; }
   .cap { color:#2a2a2a; font-size:.97rem; margin:10px 0 0; }
   .small { color:#555; font-size:.92rem; margin-top:34px; }
@@ -18,39 +18,31 @@
 </head>
 <body>
 <main>
-  <h1>HeftBench: A Benchmark for In-Hand Reorientation of Cubes with Different Centers of Mass</h1>
+  <h1 style="font-size:clamp(2.6rem,7vw,4rem);line-height:1.1;margin:0 0 6px">HeftBench</h1>
+  <p style="text-align:center;font-size:clamp(1.15rem,3vw,1.55rem);font-weight:600;color:#333;margin:0">Supplementary Videos and Trained Policies</p>
 
-  <p class="intro">A simulated Allegro hand reorients a cube in the hand to a sequence of target orientations. We compare five reinforcement learning algorithms on four visually identical cubes that differ only in their center of mass.</p>
+  <p style="text-align:center;margin:26px 0"><a href="run/" style="display:inline-block;background:#1a7f37;color:#fff;font-size:1.2rem;font-weight:700;text-decoration:none;padding:15px 28px;border-radius:8px;margin-bottom:8px">Run the Trained Policies Yourself: Click Here</a><br><span style="color:#333;font-size:.97rem"><b>The trained policy weights are available at the link above.</b></span></p>
 
-  <p style="text-align:center;margin:26px 0"><a href="run/" style="display:inline-block;background:#c44e00;color:#fff;font-size:1.2rem;font-weight:700;text-decoration:none;padding:15px 28px;border-radius:8px;margin-bottom:8px">Run Each Policy Yourself: Click Here</a><br><span style="color:#333;font-size:.97rem"><b>The trained policy checkpoints are available at the link above.</b></span></p>
+  <p class="cap"><b>Overview:</b> A simulated Allegro hand reorients a cube to a sequence of target orientations. We compare five reinforcement learning algorithms on four cubes that have the same shape, size and mass but different centers of mass (CoM).</p>
 
-  <p class="cap"><b>Cube types:</b> Each cube has a 65-mm side. In the <b>centered</b> cube, the center of mass (CoM) is at the center of the cube. In the other three cubes, half of the mass is a point mass inside the cube, so the CoM lies up to 10 mm per axis away from the cube center. In the <b>fixed-offset</b> cube, the point mass stays in one place. In the two <b>moving-offset</b> cubes, the point mass moves inside the cube under gravity as the hand turns the cube, with damping constant &gamma; = 200 s<sup>&minus;1</sup> in the high-damping cube and &gamma; = 2 s<sup>&minus;1</sup> in the low-damping cube.</p>
-
-  <p class="cap"><b>Task:</b> The policy runs at 30 Hz. A goal is counted when the cube is within 0.1 rad of the target orientation; a new target is then set.</p>
-
-  <p class="cap"><b>Video layout:</b> Each video shows one algorithm on the four cubes side by side, for the first 7 s (210 control steps) of one episode, at real-time speed. In each cell, the left picture is the simulator rendering with the current target in the Goal box. The right picture is the same cube at the same orientation, drawn as a see-through cube: + is the cube center, the quartered circle is the CoM, and the purple line is the path of the CoM inside the cube over the last 3 s. After a success, the Goal box keeps the reached target for 0.5 s (green border) before it shows the next one.</p>
+  <p class="cap"><b>Cubes:</b> In the No Offset cube, the CoM is at the cube center. In the Fixed Offset cube, the CoM is away from the center and stays in one place. In the two Moving Offset cubes, the CoM moves inside the cube under gravity, and damping resists this motion. The damping constant is <span style="white-space:nowrap">&gamma; = 200 s<sup style="line-height:0">&minus;1</sup></span> for High Damping and <span style="white-space:nowrap">&gamma; = 2 s<sup style="line-height:0">&minus;1</sup></span> for Low Damping.</p>
 
   <h2>PPO</h2>
   <video controls muted loop playsinline preload="metadata"><source src="videos/PPO_All_Cubes.mp4" type="video/mp4"><source src="PPO_All_Cubes.mp4" type="video/mp4"></video>
-  <p class="cap">Proximal Policy Optimization: A single learner is trained from the observation alone, separately on each cube.</p>
 
   <h2>RMA</h2>
   <video controls muted loop playsinline preload="metadata"><source src="videos/RMA_All_Cubes.mp4" type="video/mp4"><source src="RMA_All_Cubes.mp4" type="video/mp4"></video>
-  <p class="cap">Rapid Motor Adaptation: A base policy is trained with privileged information about the cube, and an adaptation module then estimates this information from the joint history. The video shows the adaptation module in use, without privileged information. In the clip of the centered cube, the cube is dropped at 0.7 s and the episode is reset.</p>
 
   <h2>SAPG</h2>
   <video controls muted loop playsinline preload="metadata"><source src="videos/SAPG_All_Cubes.mp4" type="video/mp4"><source src="SAPG_All_Cubes.mp4" type="video/mp4"></video>
-  <p class="cap">Split and Aggregate Policy Gradients: A leader policy and several follower policies collect data in parallel, and the leader also learns from the followers' data. The video shows the leader.</p>
 
   <h2>CPO</h2>
   <video controls muted loop playsinline preload="metadata"><source src="videos/CPO_All_Cubes.mp4" type="video/mp4"><source src="CPO_All_Cubes.mp4" type="video/mp4"></video>
-  <p class="cap">CPO: This algorithm uses a leader and followers as in SAPG and adds a KL-divergence constraint on the followers and an adversarial reward. The video shows the leader.</p>
 
   <h2>DexHeft</h2>
   <video controls muted loop playsinline preload="metadata"><source src="videos/DexHeft_All_Cubes.mp4" type="video/mp4"><source src="DexHeft_All_Cubes.mp4" type="video/mp4"></video>
-  <p class="cap">DexHeft: This algorithm is CPO with two additions: CoM-torque groups, which decide which follower acts, and multi-step value targets. The position of the CoM is used in training only; the policy shown acts on the observation alone.</p>
 
-  <p class="small">All videos were recorded in simulation (Isaac Gym) and show example rollouts of trained policies. The number of goals reached in a single 7-s clip is not a result; the comparison over many episodes and three training seeds is reported in the paper.</p>
+  <p class="small">The videos show example rollouts in Isaac Gym. The results are reported in the paper.</p>
 </main>
 </body>
 </html>
