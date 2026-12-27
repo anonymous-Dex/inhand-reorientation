@@ -28,6 +28,6 @@ export class Env{
         const w=this.rot(this.p),f=FRAC*MASS*G;d.xfrc_applied[6*cid+3]=-w[1]*f;d.xfrc_applied[6*cid+4]=w[0]*f;d.xfrc_applied[6*cid+5]=0}
       mj.mj_step(m,d);for(let i=0;i<16;i++)d.qvel[i]=clip(d.qvel[i],-6.283,6.283)}
     mj.mj_forward(m,d);this.t++;const e=this.err(),hit=e<=.1;if(hit){this.succ++;this.goal=this.rrot()}
-    return{hit,err:e,fell:Math.hypot(d.qpos[16],d.qpos[17]+.2,d.qpos[18]-.52)>=.24}}
+    const x=Math.hypot(d.qpos[16],d.qpos[17]+.2,d.qpos[18]-.52);let u=0;for(let i=0;i<16;i++)u+=a[i]*a[i];return{hit,err:e,rew:-10*x+1/(Math.abs(e)+.1)-.0002*u+(hit?250:0),fell:x>=.24}}
 }
 export async function loadModel(mj,get,list){const v=new mj.MjVFS();for(const n of list)v.addBuffer(n,new Uint8Array(await get(n)));const x=new TextDecoder().decode(await get('scene.xml'));return mj.MjModel.from_xml_string(x,v)}
