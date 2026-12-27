@@ -1,48 +1,78 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>HeftBench: Supplementary Videos and Trained Policies</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Run the Trained Policies</title>
 <style>
-  body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:#171717; background:#fff; line-height:1.55; }
-  main { max-width:960px; margin:0 auto; padding:40px 20px 60px; }
-  h1 { font-size:clamp(1.5rem,3.4vw,2.2rem); line-height:1.25; text-align:center; margin:0 0 10px; text-wrap:balance; }
-  .intro { font-size:1.05rem; margin:0 0 8px; }
-  h2 { font-size:1.2rem; margin:34px 0 10px; }
-  video { width:100%; height:auto; display:block; border:1px solid #d9dde5; border-radius:6px; }
-  .cap { color:#2a2a2a; font-size:.97rem; margin:10px 0 0; }
-  .small { color:#555; font-size:.92rem; margin-top:34px; }
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#171717;background:#fff;line-height:1.5}
+main{max-width:1180px;margin:0 auto;padding:22px 18px 50px}h1{font-size:clamp(1.3rem,3vw,1.8rem);margin:4px 0 4px}h2{font-size:1.1rem;margin:0 0 6px}
+a{color:#1f4fa3}.sub{margin:0 0 14px;color:#333}
+.bar{display:flex;flex-wrap:wrap;gap:12px;background:#f3f5f9;border:1px solid #d9dde5;border-radius:8px;padding:12px 14px;margin-bottom:14px;align-items:flex-end}
+label{font-weight:600;font-size:.9rem;flex:1 1 115px}select{display:block;width:100%;margin-top:4px;font:inherit;padding:8px;border:1px solid #8b94a5;border-radius:6px;background:#fff;color:#171717}
+button{font:inherit;font-weight:600;padding:9px 20px;border:1px solid #1f2a44;border-radius:6px;background:#fff;color:#1f2a44;cursor:pointer}button.go{background:#1a7f37;border-color:#1a7f37;color:#fff}button:disabled{opacity:.45;cursor:default}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
+.view{position:relative;border:1px solid #d9dde5;border-radius:8px;overflow:hidden;background:#dfe3ea;aspect-ratio:4/3}.view canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none}
+.tag{position:absolute;font-weight:700;font-size:.9rem;background:rgba(255,255,255,.9);padding:3px 9px;border-radius:5px;pointer-events:none}
+#st{left:10px;top:10px}#tg{right:10px;top:10px}#tc{right:10px;top:calc(50% + 6px)}
+.plot{border:1px solid #d9dde5;border-radius:8px;padding:10px 12px}.plot canvas{width:100%;display:block}.plot+.plot{margin-top:14px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.88rem;min-height:1.4em}.leg i{display:inline-block;width:22px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.small{color:#444;font-size:.92rem;margin:10px 0}#msg{font-weight:600;margin:0 0 12px}
 </style>
-</head>
-<body>
-<main>
-  <h1 style="font-size:clamp(2.6rem,7vw,4rem);line-height:1.1;margin:0 0 6px">HeftBench</h1>
-  <p style="text-align:center;font-size:clamp(1.15rem,3vw,1.55rem);font-weight:600;color:#333;margin:0">Supplementary Videos and Trained Policies</p>
-
-  <p style="text-align:center;margin:26px 0"><a href="run/" style="display:inline-block;background:#1a7f37;color:#fff;font-size:1.2rem;font-weight:700;text-decoration:none;padding:15px 28px;border-radius:8px;margin-bottom:8px">Run the Trained Policies Yourself: Click Here</a><br><span style="color:#333;font-size:.97rem"><b>The trained policy weights are available at the link above.</b></span></p>
-
-  <p class="cap"><b>Overview:</b> A simulated Allegro hand reorients a cube to a sequence of target orientations. We compare five reinforcement learning algorithms on four cubes that have the same shape, size and mass but different centers of mass (CoM).</p>
-
-  <p class="cap"><b>Cubes:</b> In the No Offset cube, the CoM is at the cube center. In the Fixed Offset cube, the CoM is away from the center and stays in one place. In the two Moving Offset cubes, the CoM moves inside the cube under gravity, and damping resists this motion. The damping constant is <span style="white-space:nowrap">&gamma; = 200 s<sup style="line-height:0">&minus;1</sup></span> for High Damping and <span style="white-space:nowrap">&gamma; = 2 s<sup style="line-height:0">&minus;1</sup></span> for Low Damping.</p>
-
-  <h2>PPO</h2>
-  <video controls muted loop playsinline preload="metadata"><source src="videos/PPO_All_Cubes.mp4" type="video/mp4"><source src="PPO_All_Cubes.mp4" type="video/mp4"></video>
-
-  <h2>RMA</h2>
-  <video controls muted loop playsinline preload="metadata"><source src="videos/RMA_All_Cubes.mp4" type="video/mp4"><source src="RMA_All_Cubes.mp4" type="video/mp4"></video>
-
-  <h2>SAPG</h2>
-  <video controls muted loop playsinline preload="metadata"><source src="videos/SAPG_All_Cubes.mp4" type="video/mp4"><source src="SAPG_All_Cubes.mp4" type="video/mp4"></video>
-
-  <h2>CPO</h2>
-  <video controls muted loop playsinline preload="metadata"><source src="videos/CPO_All_Cubes.mp4" type="video/mp4"><source src="CPO_All_Cubes.mp4" type="video/mp4"></video>
-
-  <h2>DexHeft</h2>
-  <video controls muted loop playsinline preload="metadata"><source src="videos/DexHeft_All_Cubes.mp4" type="video/mp4"><source src="DexHeft_All_Cubes.mp4" type="video/mp4"></video>
-
-  <p class="small">The videos show example rollouts in Isaac Gym. The results are reported in the paper.</p>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script></head><body><main>
+<a href="../">Back to the Videos</a>
+<h1>Run the Trained Policies</h1>
+<p class="sub">Choose a cube and an algorithm, and press Run. <b>This is a live MuJoCo simulation, not a recorded video. It runs the trained policies in your browser.</b></p>
+<div class="bar">
+<label style="flex:2 1 270px">Cube<select id="cube"><option value="rigid">No Offset</option><option value="fixed">Fixed Offset</option><option value="loose">Moving Offset, High Damping</option><option value="slosh">Moving Offset, Low Damping</option></select></label>
+<label>Algorithm<select id="algo"></select></label>
+<label>Episode<select id="ep"></select></label>
+<label>Speed<select id="sp"><option value="1">Real Time</option><option value="4">4x Real Time</option></select></label>
+<button class="go" id="run" disabled>Run</button><button id="stop" disabled>Stop</button><button id="clr">Clear Graphs</button></div>
+<p id="ck" style="margin:0 0 10px;padding:9px 13px;background:#e6f0fb;border-radius:6px"></p>
+<p id="msg" role="status">Loading the simulator…</p>
+<div class="two"><div><div class="view" id="view"><div class="tag" id="st">Successes: 0</div><div class="tag" id="tg">Goal</div><div class="tag" id="tc">Center of Mass</div></div>
+<p class="small">Drag to turn the view. In the see-through cube, the black ball is the center of mass (CoM) and the small cross is the cube center. In the Moving Offset cubes, damping resists the motion of the CoM: <span style="white-space:nowrap">&gamma; = 200 s<sup style="line-height:0">&minus;1</sup></span> for High Damping and <span style="white-space:nowrap">&gamma; = 2 s<sup style="line-height:0">&minus;1</sup></span> for Low Damping.</p></div>
+<div><div class="plot"><h2>Successes over Time</h2><canvas id="g1" height="230"></canvas></div><div class="plot"><h2>Orientation Error to the Current Goal</h2><canvas id="g2" height="230"></canvas></div><div class="leg" id="leg"></div></div></div>
+<p class="small">A goal counts as a success when the orientation error is at most 0.1 rad. The lower graph shows the error of the latest run; it rises when a new goal is set. The episode reward is the sum of the rewards in the episode. An episode ends after 20 s or when the cube falls. Time-to-Fall is the episode length divided by 20 s, so it is 1.00 when the cube does not fall.</p>
+<p class="small">RMA also needs its adaptation module, which this page does not support, so it is shown only in the videos.</p>
+<p class="small"><b>Note:</b> This page is for demonstration only. The policies were trained in Isaac Gym, which cannot run in a browser, so they run here in <b>MuJoCo WebAssembly</b> with <b>three.js</b>, and the results can differ from those in the paper. The trained policies of one training seed are released here, with the saved weights closest to 775M environment steps. The policies of the other seeds, the training code and the full checkpoints will be released after the paper is accepted.</p>
 </main>
-</body>
-</html>
+<script type="module">
+import * as T from 'three';import{OrbitControls}from './OrbitControls.js';import load from './mujoco.js';import{Env,parsePolicy,loadModel,qmul}from './env.js';
+const $=i=>document.getElementById(i),C={PPO:'#6b6b6b',SAPG:'#0b8a63',CPO:'#7b3fa0',DexHeft:'#c44e00'},A=Object.keys(C),NAME={rigid:'No Offset',fixed:'Fixed Offset',loose:'Moving Offset, High Damping',slosh:'Moving Offset, Low Damping'};
+const get=async f=>{const r=await fetch(f);if(!r.ok)throw Error(f);return r.arrayBuffer()};
+A.forEach(a=>$('algo').add(new Option(a)));$('algo').value='DexHeft';for(let i=1;i<=10;i++)$('ep').add(new Option(i));
+let I,mj,m,E,runs=[],busy=false,halt=false;const cache={};
+function ck(){const k=[$('algo').value,$('cube').value].join('_');$('ck').innerHTML='<b>Trained Policy:</b> '+$('algo').value+', trained on the '+NAME[$('cube').value]+' cube, '+Math.round(I.pol[k].steps/1e6)+'M environment steps. <a download href="'+k+'.bin">Download</a>'}
+const pol=async k=>cache[k]??=parsePolicy(await get(''+k+'.bin'),I.pol[k].emb);
+const R=new T.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));$('view').prepend(R.domElement);R.setScissorTest(true);
+const FC=[0xffe600,0x00c800,0x1414e6,0x00d2d2,0xf4f4f4,0xe00000];const mats=t=>FC.map(c=>new T.MeshLambertMaterial(t?{color:c,transparent:true,opacity:.3,depthWrite:false,side:T.DoubleSide}:{color:c}));
+const mk=()=>{const s=new T.Scene();s.background=new T.Color(0xdfe3ea);s.add(new T.HemisphereLight(0xffffff,0x9aa0aa,2.2));const l=new T.DirectionalLight(0xffffff,1.8);l.position.set(1,-1.5,3);s.add(l);return s};
+const S=mk(),S2=mk(),S3=mk();S2.background=S3.background=new T.Color(0xffffff);const cam=new T.PerspectiveCamera(38,4/3,.01,10),c2=new T.PerspectiveCamera(30,1,.01,5);
+const eye=new T.Vector3(.6505,-.574,.4975);cam.up.set(0,0,1);cam.position.set(-.02,-.145,.53).addScaledVector(eye,.58);const oc=new OrbitControls(cam,R.domElement);oc.target.set(-.02,-.145,.53);oc.enablePan=false;oc.minDistance=.25;oc.maxDistance=1.2;oc.update();
+c2.up.set(0,0,1);const box=(t,s=.065)=>{const g=new T.BoxGeometry(s,s,s),o=new T.Mesh(g,mats(t));o.add(new T.LineSegments(new T.EdgesGeometry(g),new T.LineBasicMaterial({color:0x111111})));return o};
+const cube=box(),goal=box(),see=box(1);S.add(cube);S2.add(goal);S3.add(see);const ball=new T.Mesh(new T.SphereGeometry(.0045,24,16),new T.MeshBasicMaterial({color:0x000000}));see.add(ball);
+{const p=[];for(let i=0;i<3;i++)for(const s of[-.006,.006]){const v=[0,0,0];v[i]=s;p.push(...v)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));see.add(new T.LineSegments(g,new T.LineBasicMaterial({color:0x111111})))}
+const geoms=[];
+function buildHand(){const dark=new T.MeshLambertMaterial({color:0x3a3d44}),green=new T.MeshLambertMaterial({color:0x1fa51f}),G={};for(let g=0;g<m.ngeom;g++){if(m.geom_group[g]!==1)continue;const id=m.geom_dataid[g];if(id<0)continue;
+  if(!G[id]){const va=m.mesh_vertadr[id]*3,fa=m.mesh_faceadr[id]*3,nf=m.mesh_facenum[id]*3,p=new Float32Array(nf*3);for(let i=0;i<nf;i++){const v=va+3*m.mesh_face[fa+i];for(let j=0;j<3;j++)p[3*i+j]=m.mesh_vert[v+j]}const b=new T.BufferGeometry();b.setAttribute('position',new T.BufferAttribute(p,3));b.computeVertexNormals();G[id]=b}
+  const rg=m.geom_rgba[4*g+1]>.4&&m.geom_rgba[4*g]<.2,o=new T.Mesh(G[id],rg?green:dark);o.matrixAutoUpdate=false;S.add(o);geoms.push([g,o])}}
+const Q=q=>new T.Quaternion(...q);
+function draw(){const x=E.d.geom_xpos,M=E.d.geom_xmat;for(const[g,o]of geoms){const a=9*g,b=3*g;o.matrix.set(M[a],M[a+1],M[a+2],x[b],M[a+3],M[a+4],M[a+5],x[b+1],M[a+6],M[a+7],M[a+8],x[b+2],0,0,0,1);o.matrixWorldNeedsUpdate=true}
+  const p=E.d.qpos;cube.position.set(p[16],p[17],p[18]);cube.quaternion.copy(Q(E.q()));goal.quaternion.copy(Q(E.goal));see.quaternion.copy(cube.quaternion);ball.position.set(E.p[0]/2,E.p[1]/2,E.p[2]/2);show()}
+function show(){const w=$('view').clientWidth,h=$('view').clientHeight;if(w<40||h<40)return;const n=Math.round(w*.72),r=w-n;R.setSize(w,h,false);const v=(s,c,x,y,a,b)=>{R.setViewport(x,y,a,b);R.setScissor(x,y,a,b);c.aspect=a/b;c.updateProjectionMatrix();R.render(s,c)};
+  c2.position.copy(cam.position).sub(oc.target).setLength(.33);c2.lookAt(0,0,0);v(S,cam,0,0,n,h);v(S2,c2,n+2,h/2+1,r-2,h/2-1);v(S3,c2,n+2,0,r-2,h/2-1)}
+oc.addEventListener('change',()=>E&&show());
+function ax(cv,{x1,y1,xl,yl,xt,yt}){const r=Math.min(devicePixelRatio,2),w=cv.clientWidth,h=+cv.dataset.h||(cv.dataset.h=cv.height,+cv.height);cv.width=w*r;cv.height=h*r;cv.style.height=h+'px';const g=cv.getContext('2d');g.scale(r,r);g.clearRect(0,0,w,h);const L=62,B=h-40,W=w-L-12,H=B-10,X=v=>L+v/x1*W,Y=v=>B-v/y1*H;
+  g.font='13px sans-serif';g.fillStyle='#333';g.strokeStyle='#e3e6ec';g.lineWidth=1;g.textAlign='right';g.textBaseline='middle';for(const t of yt){g.beginPath();g.moveTo(L,Y(t));g.lineTo(L+W,Y(t));g.stroke();g.fillText(t,L-6,Y(t))}g.textAlign='center';g.textBaseline='top';for(const t of xt||[])g.fillText(t,X(t),B+5);if(xl)g.fillText(xl,L+W/2,h-16);g.save();g.translate(12,10+H/2);g.rotate(-Math.PI/2);g.textBaseline='middle';g.fillText(yl,0,0);g.restore();g.strokeStyle='#555';g.beginPath();g.moveTo(L,10);g.lineTo(L,B);g.lineTo(L+W,B);g.stroke();return{g,X,Y,L,W,B}}
+const D=[[],[7,4],[2,3],[10,3,2,3],[1,3]];
+function plots(){const mx=Math.max(5,...runs.map(r=>r.s.at(-1)||0)),st=mx>12?5:mx>6?2:1,top=Math.ceil((mx+.5)/st)*st,yt=[];for(let i=0;i<=top;i+=st)yt.push(i);const xt=[0,5,10,15,20];
+  let a=ax($('g1'),{x1:20,y1:top,xl:'Time (s)',yl:'Successes',xt,yt});runs.forEach(r=>{const{g,X,Y}=a;g.strokeStyle=C[r.a];g.lineWidth=2.4;g.setLineDash(D[r.d]);g.beginPath();r.s.forEach((v,i)=>{const x=X((i+1)/30);if(!i)g.moveTo(X(0),Y(0));else g.lineTo(x,Y(r.s[i-1]));g.lineTo(x,Y(v))});g.stroke();g.setLineDash([]);if(r.f){g.fillStyle=C[r.a];g.textAlign='left';g.textBaseline='bottom';g.fillText('Fell',Math.min(X(r.s.length/30)+4,X(18.5)),Y(r.s.at(-1))-3-15*(runs.filter(q=>q.f).indexOf(r)%4))}});
+  a=ax($('g2'),{x1:20,y1:3.2,xl:'Time (s)',yl:'Error (rad)',xt,yt:[0,1,2,3]});const r=runs.at(-1),{g,X,Y}=a;g.strokeStyle='#111';g.setLineDash([5,4]);g.lineWidth=1.3;g.beginPath();g.moveTo(X(0),Y(.1));g.lineTo(X(20),Y(.1));g.stroke();g.setLineDash([]);if(r){g.strokeStyle=C[r.a];g.lineWidth=1.8;g.beginPath();r.e.forEach((v,i)=>{const x=X((i+1)/30);i?g.lineTo(x,Y(v)):g.moveTo(x,Y(v))});g.stroke()}
+  $('leg').innerHTML='';const li=(c,t,d)=>{const s=document.createElement('span'),i=document.createElement('i');i.style.background=d?`repeating-linear-gradient(90deg,${c} 0 5px,transparent 5px 9px)`:c;s.append(i,t);$('leg').append(s)};runs.forEach(r=>li(C[r.a],r.n,r.d));li('#111','Success Threshold (0.1 rad)',1)}
+const lock=b=>{busy=b;for(const i of['run','cube','algo','ep','clr'])$(i).disabled=b;$('stop').disabled=!b};
+$('run').onclick=async()=>{const a=$('algo').value,c=$('cube').value,k=[a,c].join('_');lock(true);halt=false;try{const P=await pol(k);if(runs.length&&runs[0].c!==c)runs=[];if(runs.length>7)runs.shift();
+  const r={a,c,n:`${a}, Episode ${$('ep').value}`,s:[],e:[],w:0,d:runs.filter(q=>q.a===a).length%5};runs.push(r);E.reset(+$('ep').value,c);$('msg').textContent=`Running ${a} on the ${NAME[c]} cube.`;$('st').textContent='Successes: 0';draw();
+  let t0=performance.now(),acc=0;while(E.t<600&&!halt&&!r.f){await new Promise(requestAnimationFrame);const t=performance.now();acc+=Math.min(t-t0,200)/1000*30*+$('sp').value;t0=t;let n=0;while(acc>=1&&n<10&&E.t<600&&!r.f){const q=E.step(P(E.obs()));r.s.push(E.succ);r.e.push(q.err);r.w+=q.rew;r.f=q.fell;acc--;n++}if(n){if(acc>10)acc=0;$('st').textContent='Successes: '+E.succ;draw();plots()}}
+  $('msg').textContent=`${a}: ${E.succ} successes, episode reward ${Math.round(r.w)}`+(halt&&!r.f&&E.t<600?'. Stopped.':`, Time-to-Fall ${(E.t/600).toFixed(2)}.`+(r.f?' The cube fell.':''))+' Choose another algorithm to compare.'}catch(e){$('msg').textContent='This policy could not be loaded. Please check the connection and press Run again.';console.error(e)}lock(false)};
+$('stop').onclick=()=>halt=true;$('clr').onclick=()=>{runs=[];plots()};$('algo').onchange=$('cube').onchange=ck;addEventListener('resize',()=>{if(E){show();plots()}});
+try{I=JSON.parse(new TextDecoder().decode(await get('index.json')));ck();mj=await load({locateFile:f=>'./'+f});m=await loadModel(mj,get,I.mesh);E=new Env(mj,m);buildHand();E.reset(1,'rigid');draw();plots();lock(false);$('msg').textContent='Ready. Press Run.'}catch(e){$('msg').textContent='The simulator could not start in this browser. Please try the latest Chrome, Edge or Firefox.';console.error(e)}
+</script></body></html>
